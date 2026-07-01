@@ -1,0 +1,333 @@
+/* POS Specific Styles - Swapped Layout */
+/* LEFT = Cart/Customer/Payment | RIGHT = Items Grid */
+
+.pos-body {
+    overflow: hidden;
+    background: #f1f5f9;
+    height: 100vh;
+}
+
+.pos-header {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 50px;
+}
+
+.pos-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 15px;
+    margin-top: 50px;
+    height: calc(100vh - 50px);
+    overflow: hidden;
+}
+
+/* ==========================================
+   LEFT PANEL: Cart + Customer + Payment
+   ========================================== */
+.pos-left-order {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.pos-customer-section {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+}
+
+.pos-cart-section {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    min-height: 0;
+}
+
+.cart-header {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pos-cart-items {
+    flex: 1 1 0;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+#emptyCart {
+    padding: 30px 10px;
+}
+
+.pos-order-footer {
+    flex: 0 0 auto;
+}
+
+.pos-summary {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.total-row {
+    font-size: 17px;
+    border-top: 2px solid #2563eb;
+    border-bottom: none;
+    padding: 10px 0;
+    margin-top: 4px;
+    color: #2563eb;
+}
+
+.pos-payment {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+    margin-top: 6px;
+}
+
+.pos-actions {
+    margin-top: 10px;
+}
+
+/* Cart Table */
+#cartTable th {
+    font-size: 11px;
+    background: #f8fafc;
+    white-space: nowrap;
+    padding: 4px 5px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+#cartTable td {
+    font-size: 12px;
+    vertical-align: middle;
+    padding: 4px 5px;
+}
+
+.qty-input {
+    width: 50px;
+    text-align: center;
+    padding: 2px 4px;
+    font-size: 12px;
+}
+
+.unit-select {
+    width: 65px;
+    font-size: 11px;
+    padding: 2px 4px;
+}
+
+.disc-input {
+    width: 50px;
+    text-align: center;
+    padding: 2px 4px;
+    font-size: 12px;
+}
+
+/* ==========================================
+   RIGHT PANEL: Search + Product Grid
+   ========================================== */
+.pos-right-items {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pos-search-bar {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+}
+
+.pos-search-results {
+    position: absolute;
+    top: 100px;
+    left: 450px;
+    right: 15px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 50;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.search-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-item:hover {
+    background: #eff6ff;
+}
+
+.search-item .medicine-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.search-item .medicine-info {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Product Grid - fills remaining space, scrolls */
+.pos-products-grid {
+    flex: 1 1 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 10px;
+    padding: 4px;
+    align-content: start;
+}
+
+/* ==========================================
+   Product Cards
+   ========================================== */
+.product-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+}
+
+.product-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    transform: translateY(-1px);
+}
+
+.product-card:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
+.product-card-header {
+    background: #f8fafc;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.product-name {
+    font-weight: 700;
+    font-size: 12px;
+    color: #1e293b;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-strength {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.product-card-body {
+    padding: 6px 10px;
+    flex: 1;
+}
+
+.product-generic {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-prices {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.price-tag {
+    font-size: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.product-card-footer {
+    padding: 5px 10px;
+    background: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+}
+
+.product-stock {
+    font-size: 10px;
+    color: #10b981;
+    font-weight: 500;
+}
+
+.product-stock.low {
+    color: #ef4444;
+}
+
+/* Filtering */
+.product-card.hidden {
+    display: none !important;
+}
+
+#categoryFilter {
+    border-left: 1px solid #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .pos-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow-y: auto;
+    }
+    .pos-left-order {
+        height: auto;
+        max-height: 50vh;
+    }
+    .pos-right-items {
+        height: 50vh;
+    }
+    .pos-products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}
